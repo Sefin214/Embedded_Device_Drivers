@@ -1,0 +1,55 @@
+These are kernel level programs, each question may contain multiple or single linux kernel modules with .ko extension. These files needs to be compiled using make file and then inserted into kernel objects section of the linux. 
+
+Detailed method of doing this is explained in the Folder "Hello_world" which is there in the parent path of this folder.
+
+
+1.Explore module_param() macro and Write simple add module which takes two parameters at load time and prints the sum. 
+
+2.Explore EXPORT_SYMBOL() macro and write simple module dependency program in which avg module is dependent on add module. 
+
+3.Explore EXPORT_SYMBOL() macro and write simple module dependency program in which one module implements functionality of add, sub, mul, div  and avg operations of two integers and another module calls these functionalities. 
+
+4.Write a module that prints the process id in whose context it was invoked and you may also print any other process related information. 
+
+================================================================
+HOW TO LOAD MULTIPLE KERNEL MODULES USING MODPROBE
+================================================================
+
+1. COMPILE YOUR KERNEL MODULES
+Navigate to your project folder and compile all .c files into .ko files:
+$ make
+
+2. CREATE THE 'EXTRA' DIRECTORY
+Create the extra folder inside your current kernel's module path:
+$ sudo mkdir -p /lib/modules/$(uname -r)/extra
+
+3. COPY ALL COMPILED (.ko) FILES
+Copy all .ko files at once into the extra folder (do not copy .c files):
+$ sudo cp *.ko /lib/modules/$(uname -r)/extra/
+
+4. UPDATE MODULE DEPENDENCIES
+Run depmod so the kernel registers the new modules and maps EXPORT_SYMBOL links:
+$ sudo depmod -a
+
+5. LOAD THE MODULE WITH MODPROBE (NO .ko EXTENSION)
+Load the dependent module; modprobe automatically loads base dependencies first:
+$ sudo modprobe avg
+
+* If passing command-line arguments:
+$ sudo modprobe avg param1=10 param2=20
+
+6. VERIFY & CHECK LOGS
+* Confirm all modules are loaded:
+$ lsmod | grep -E "add|avg"
+
+* Check kernel printk output:
+$ sudo dmesg | tail -n 10
+
+7. UNLOAD & CLEAN UP (WHEN DONE)
+* Unload the module and any unused dependencies:
+$ sudo modprobe -r avg
+
+* Permanently remove modules from the system (optional):
+$ sudo rm /lib/modules/$(uname -r)/extra/*.ko
+$ sudo depmod -a
+
