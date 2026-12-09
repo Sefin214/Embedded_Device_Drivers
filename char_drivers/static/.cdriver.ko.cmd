@@ -1,1 +1,0 @@
-cmd_/home/krishna/LDD_Programs/Kernel_programs/Day2/static/cdriver.ko := ld -r -m elf_x86_64 -T ./scripts/module-common.lds --build-id  -o /home/krishna/LDD_Programs/Kernel_programs/Day2/static/cdriver.ko /home/krishna/LDD_Programs/Kernel_programs/Day2/static/cdriver.o /home/krishna/LDD_Programs/Kernel_programs/Day2/static/cdriver.mod.o
