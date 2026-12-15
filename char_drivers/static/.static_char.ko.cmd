@@ -1,0 +1,1 @@
+savedcmd_static_char.ko := ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /usr/src/linux-headers-7.0.0-43-generic/scripts/module.lds -o static_char.ko static_char.o static_char.mod.o .module-common.o

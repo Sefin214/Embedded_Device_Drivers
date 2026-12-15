@@ -1,20 +1,11 @@
-obj-m := cdriver.o
+obj-m += static_char.o
 
-KERNSRC := /lib/modules/$(shell uname -r)/build
+KDIR := /lib/modules/$(shell uname -r)/build
+PWD  := $(shell pwd)
 
-PWD := $(shell pwd)
-
-modules:
-	make -C $(KERNSRC) M=$(PWD) modules
-
-modules_install:
-	make -C $(KERNSRC) M=$(PWD) modules_install
-	depmod -a
+all:
+	$(MAKE) -C $(KDIR) M=$(PWD) modules
 
 clean:
-	make -C $(KERNSRC) M=$(PWD) clean
+	$(MAKE) -C $(KDIR) M=$(PWD) clean
 
-
-
-
-	
