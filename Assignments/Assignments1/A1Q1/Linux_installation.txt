@@ -1,0 +1,17 @@
+#PROCEDURE:
+1. Downloaded Ubuntu 24.04.4 Desktop ISO and installed it using Oracle VirtualBox with 8 GB RAM, 6 CPUs and 32 GB virtual disk.
+2. Started the Ubuntu virtual machine and updated the system:
+3. UPDATES: sudo apt update && sudo apt upgrade -y
+4. Installed the required development packages:
+   sudo apt install build-essential gcc make -y
+5. Created and executed a sample C program using GCC to verify the installation.
+6. Checked the processor architecture using uname -m (x86_64).
+7. Downloaded and extracted Linux kernel source code, then configured it using the existing system configuration.
+8. Compiled the kernel using make -j2 and generated the kernel binary (arch/x86/boot/bzImage).
+9. Installed the kernel modules and kernel, updated GRUB, and restarted the virtual machine using the newly compiled kernel.
+10. Created a Hello World kernel module and compiled it using a Makefile.
+11. Loaded the module using sudo insmod A1Q2.ko, checked messages using dmesg, and removed it using sudo rmmod A1Q2.
+12. Repeated the process for other module.
+
+#RESULT:
+Successfully configured and compiled a new Linux kernel for x86_64 architecture, booted using the newly compiled kernel, and executed device driver programs.
