@@ -2,4 +2,4 @@
 2. insmod the add module first
 3. then insmod the average function
 
-# including the avg module first will create a problem, because it is not having the add module which is specified inside the code
+# including the avg module first will create a problem, because it is not having the add module which is specified inside the code.
